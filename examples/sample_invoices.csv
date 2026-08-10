@@ -1,10 +1,11 @@
 invoice_id,issued_on,customer_id,customer_name,category,status,amount,currency
 DEMO-INV-0001,2026-07-27,DEMO-CUST-A01,Empresa Aurora Demo,Assinatura,paid,1250.00,BRL
-DEMO-INV-0002,2026-07-28,DEMO-CUST-B02,Cooperativa Horizonte Ficticia,Serviços,pending,980.50,BRL
+DEMO-INV-0002,2026-07-28,DEMO-CUST-B02,Cooperativa Horizonte Ficticia,Servicos,pending,980.50,BRL
 DEMO-INV-0003,2026-07-29,DEMO-CUST-A01,Empresa Aurora Demo,Consumo,paid,445.90,BRL
 DEMO-INV-0004,2026-07-30,DEMO-CUST-C03,Loja Bosque Simulada,Assinatura,overdue,2100.00,BRL
-DEMO-INV-0005,2026-07-31,DEMO-CUST-D04,Atelie Neblina Exemplo,Serviços,paid,765.25,BRL
+DEMO-INV-0005,2026-07-31,DEMO-CUST-D04,Atelie Neblina Exemplo,Servicos,paid,765.25,BRL
 DEMO-INV-0006,2026-08-01,DEMO-CUST-B02,Cooperativa Horizonte Ficticia,Consumo,paid,320.10,BRL
 DEMO-INV-0007,2026-08-02,DEMO-CUST-E05,Estudio Cometa Sintetico,Assinatura,pending,1580.75,BRL
-DEMO-INV-0008,2026-08-02,DEMO-CUST-C03,Loja Bosque Simulada,Serviços,paid,410.00,BRL
+DEMO-INV-0008,2026-08-02,DEMO-CUST-C03,Loja Bosque Simulada,Servicos,paid,410.00,BRL
 DEMO-INV-0009,2026-08-03,DEMO-CUST-F06,Oficina Prisma Demonstracao,Consumo,paid,290.00,BRL
+

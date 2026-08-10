@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from html import escape
 from importlib.resources import files
-import re
 
 from ..models import DigestReport
 from .common import format_money, format_period
@@ -18,39 +17,33 @@ def render_html(report: DigestReport, *, template: str | None = None) -> str:
     """Render standalone HTML suitable for conservative email clients."""
 
     rows: list[str] = []
-    for position, line in enumerate(report.lines, start=1):
+    for line in report.lines:
         rows.append(
             "<tr>"
-            '<td valign="top" style="padding:12px 8px 12px 0;border-bottom:1px solid #ececec;color:#1b1b1b;">'
-            '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr>'
-            '<td width="34" valign="top" style="padding:0 8px 0 0;color:#b3140a;font-family:\'Arial Narrow\',Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;">'
-            + f"{position:02d}"
-            + "</td>"
-            '<td valign="top" style="padding:0;color:#1b1b1b;font-size:13px;line-height:18px;">'
-            + "<strong>"
+            '<td style="padding:12px;border-bottom:1px solid #e5e7eb;color:#111827;">'
             + escape(line.label)
-            + "</strong><br>"
-            '<span style="color:#77736c;font-family:\'Arial Narrow\',Arial,sans-serif;font-size:10px;line-height:15px;letter-spacing:.4px;text-transform:uppercase;">'
-            + escape(", ".join(line.categories))
-            + "</span></td></tr></table></td>"
-            '<td align="center" valign="top" style="padding:12px 8px;border-bottom:1px solid #ececec;color:#c2700c;font-weight:700;">'
+            + "</td>"
+            '<td align="center" style="padding:12px;border-bottom:1px solid #e5e7eb;color:#374151;">'
             + str(line.invoice_count)
             + "</td>"
-            '<td align="right" valign="top" style="padding:12px 0 12px 8px;border-bottom:1px solid #ececec;color:#b3140a;font-weight:700;">'
+            '<td style="padding:12px;border-bottom:1px solid #e5e7eb;color:#374151;">'
+            + escape(", ".join(line.categories))
+            + "</td>"
+            '<td align="right" style="padding:12px;border-bottom:1px solid #e5e7eb;color:#111827;font-weight:600;">'
             + escape(format_money(line.total_amount, report.currency))
             + "</td>"
             "</tr>"
         )
     if not rows:
         rows.append(
-            '<tr><td colspan="3" align="center" '
-            'style="padding:24px;color:#77736c;border-bottom:1px solid #ececec;font-style:italic;">'
-            "Nenhuma fatura corresponde aos filtros deste período.</td></tr>"
+            '<tr><td colspan="4" align="center" '
+            'style="padding:24px;color:#6b7280;border-bottom:1px solid #e5e7eb;">'
+            "Nenhuma fatura corresponde aos filtros deste periodo.</td></tr>"
         )
 
     values = {
-        "title": "Boletim semanal",
-        "preheader": "Totais agregados do período, com identidades protegidas por padrão.",
+        "title": "Resumo semanal de faturas",
+        "preheader": "Totais agregados do periodo, com identidades protegidas por padrao.",
         "period": format_period(report.period_start, report.period_end),
         "total_amount": format_money(report.total_amount, report.currency),
         "matched_count": str(report.matched_count),
@@ -64,12 +57,7 @@ def render_html(report: DigestReport, *, template: str | None = None) -> str:
         ),
     }
     rendered = template if template is not None else _default_template()
+    for key, value in values.items():
+        rendered = rendered.replace("{{" + key + "}}", escape(value) if key != "rows" else value)
+    return rendered
 
-    def replace_placeholder(match: re.Match[str]) -> str:
-        key = match.group(1)
-        if key not in values:
-            return match.group(0)
-        value = values[key]
-        return value if key == "rows" else escape(value)
-
-    return re.sub(r"{{([a-z_]+)}}", replace_placeholder, rendered)

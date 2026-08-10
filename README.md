@@ -53,18 +53,6 @@ janela entre 720 e 760 pixels de largura e capture a página inteira.
 
 ![Boletim semanal com dados sintéticos](docs/images/boletim-faturas-demo.png)
 
-A apresentação segue uma linguagem editorial de relatório executivo: manchete
-serifada, masthead compacto, três indicadores de leitura imediata e ranking de
-concentração por cliente. O desenho foi adaptado ao domínio de faturas — não é
-uma reprodução de conteúdo operacional — e usa apenas HTML em tabelas, CSS
-inline e fontes locais para continuar compatível com clientes de e-mail mais
-conservadores.
-
-Para quem não é técnico, a leitura é direta: primeiro aparece quanto foi
-faturado no período, depois quantas faturas e clientes entraram no resumo e,
-por fim, onde o valor está mais concentrado. As identidades continuam
-pseudonimizadas por padrão; a estética não reduz as salvaguardas de privacidade.
-
 A demonstração usa somente `examples/sample_invoices.csv`, fixa o período de
 27/07 a 02/08/2026 e aplica uma chave HMAC exclusiva do showcase. Ela não
 depende da data atual, da rede, de credenciais ou de variáveis de ambiente. O
