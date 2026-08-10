@@ -43,7 +43,35 @@ class RendererTests(unittest.TestCase):
         self.assertIn("Plano &amp; Demo", output)
         self.assertNotIn("http://", output)
         self.assertNotIn("https://", output)
+        self.assertNotIn("<link", output.casefold())
+        self.assertNotIn("<iframe", output.casefold())
+        self.assertNotIn("@import", output.casefold())
+        self.assertNotIn("url(", output.casefold())
         self.assertNotIn("{{", output)
+
+    def test_html_exposes_the_editorial_summary_without_source_identities(self):
+        report = build_digest([synthetic_invoice()], WINDOW)
+        output = render_html(report)
+
+        self.assertIn("Boletim semanal", output)
+        self.assertIn("Faturas e concentração", output)
+        self.assertIn("27 jul a 02 ago 2026", output)
+        self.assertIn("BRL 1.234,50", output)
+        self.assertIn("Faturas selecionadas", output)
+        self.assertIn("Clientes agrupados", output)
+        self.assertIn("Identidades pseudonimizadas", output)
+        self.assertIn("Plano", output)
+        self.assertIn("Exibindo 1 grupos.", output)
+        self.assertNotIn("SYN-INV-001", output)
+        self.assertNotIn("SYN-CUST-001", output)
+        self.assertNotIn("Empresa Exemplo Sintetica", output)
+
+    def test_html_empty_state_matches_the_three_column_ranking(self):
+        report = build_digest([], WINDOW)
+        output = render_html(report)
+
+        self.assertIn('colspan="3"', output)
+        self.assertIn("Nenhuma fatura corresponde aos filtros deste período.", output)
 
     def test_json_is_valid_and_anonymized_by_default(self):
         report = build_digest([synthetic_invoice()], WINDOW)
@@ -80,4 +108,3 @@ class RendererTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
