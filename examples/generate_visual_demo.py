@@ -54,36 +54,15 @@ def _source_identities(path: Path) -> tuple[str, ...]:
 
 
 def _add_showcase_banner(html: str) -> str:
-    marker = (
-        '<table role="presentation" width="640" cellspacing="0" cellpadding="0" '
-        'border="0" bgcolor="#ffffff" style="width:100%;max-width:640px;'
-        'background:#ffffff;border-collapse:collapse;">'
-    )
+    marker = "<!-- SHOWCASE_BANNER_ANCHOR -->"
     if html.count(marker) != 1:
-        raise ValueError("não foi possível localizar o contêiner principal do e-mail")
-    banner = """
-            <tr>
-              <td bgcolor="#f59e0b" style="padding:10px 28px;background:#f59e0b;color:#3b2500;text-align:center;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.5px;">
-                DEMONSTRAÇÃO VISUAL · DADOS 100% SINTÉTICOS
+        raise ValueError("não foi possível localizar a âncora do banner de demonstração")
+    banner = """<tr>
+              <td bgcolor="#b3140a" style="padding:8px 32px;background:#b3140a;color:#ffffff;text-align:center;font-family:'Arial Narrow',Arial,sans-serif;font-size:10px;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">
+                Demonstração visual · Dados 100% sintéticos
               </td>
             </tr>"""
-    return html.replace(marker, marker + banner, 1)
-
-
-def _polish_showcase_copy(html: str) -> str:
-    """Correct accents in presentation copy without changing the core template."""
-
-    replacements = {
-        "Totais agregados do periodo, com identidades protegidas por padrao.":
-            "Totais agregados do período, com identidades protegidas por padrão.",
-        "Total do periodo": "Total do período",
-        "deste periodo": "deste período",
-        "Servicos": "Serviços",
-        "politicas de retencao": "políticas de retenção",
-    }
-    for source, replacement in replacements.items():
-        html = html.replace(source, replacement)
-    return html
+    return html.replace(marker, banner, 1)
 
 
 def build_showcase_html() -> str:
@@ -98,7 +77,7 @@ def build_showcase_html() -> str:
     if not report.anonymized:
         raise ValueError("a demonstração visual deve permanecer anonimizada")
 
-    html = _add_showcase_banner(_polish_showcase_copy(render_html(report)))
+    html = _add_showcase_banner(render_html(report))
     for source_value in forbidden:
         if source_value in html:
             raise ValueError("a verificação de privacidade encontrou uma identidade de origem")
